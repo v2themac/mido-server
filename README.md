@@ -96,6 +96,10 @@ For detailed instructions on flashing PostmarketOS and initial setup, see:
 
 👉 **[Installation Guide](https://github.com/v2themac/mido-server/blob/main/install_PMOS.md)**
 
+For detailed instructions on installing software and configuretions, see:
+
+👉 **[Installation Guide](https://github.com/v2themac/mido-server/blob/main/CONFIG.md)**
+
 ---
 
 ## 📊 Performance Benchmarks
