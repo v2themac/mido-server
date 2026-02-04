@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Flush filesystem buffers to disk immediately (Critical for eMMC/SD cards)
+echo "Syncing filesystem buffers..."
+sync
+
+Stop VPN to prevent leakage during shutdown
+echo "Stopping Tailscale..."
+rc-service tailscale stop
+
+
+# This sends SIGTERM to containers (Pi-hole/Unbound) allowing them to save logs/DBs gracefully
+echo "Stopping сontainers..."
+rc-service docker stop
+
+
+echo "Final sync..."
+sync
+sleep 2
+
+
+echo "Rebooting system now!"
+/sbin/reboot

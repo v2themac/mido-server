@@ -1,0 +1,26 @@
+services:
+  unbound:
+    image: klutchell/unbound:latest
+    container_name: unbound
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./unbound:/etc/unbound/
+
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    depends_on:
+      - unbound
+    network_mode: host
+    environment:
+      TZ: 'Europe/Bucharest'
+      FTLCONF_webserver_api_password: 'fuckads'
+      FTLCONF_dns_listeningMode: 'ALL'
+      # unbound is now available on port 5353
+      PIHOLE_DNS_: '127.0.0.1#5335' 
+      DNSMASQ_LISTENING: 'all'
+    volumes:
+      - ./etc-pihole:/etc/pihole
+      - ./etc-dnsmasq.d:/etc/dnsmasq.d

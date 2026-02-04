@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+name="Screen Off"
+description="Turns off screen backlight with delay"
+# Launch after main modules have already been loaded
+depend() {
+    after modules
+}
+
+start() {
+    ebegin "Starting Screen Off timer"
+    start-stop-daemon --start --background --exec /usr/local/bin/screen_off.sh
+    eend $?
+}

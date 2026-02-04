@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+name="WiFi Watchdog"
+description="Monitors network connectivity with adaptive polling"
+command="/usr/local/bin/wifi_watchdog.sh"
+command_background="true"
+pidfile="/run/wifi-watchdog.pid"
+
+depend() {
+    after modules
+    after networkmanager
+}

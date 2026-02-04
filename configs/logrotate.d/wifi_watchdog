@@ -1,0 +1,8 @@
+/var/log/wifi_watchdog.log {
+    size 1M
+    rotate 1
+    compress
+    missingok
+    notifempty
+    copytruncate
+}

@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+
+name="LED Monitor"
+description="Script to control LEDs based on Pi-hole and battery status"
+
+command="/usr/local/bin/led-monitor.sh"
+
+# launch in backgroudn (daemonize)
+command_background=true
+# where to store proc ID (to make it stoppable for the system)
+pidfile="/run/${RC_SVCNAME}.pid"
+
+output_log="/var/log/led-monitor.log"
+error_log="/var/log/led-monitor.err"
+
+depend() {
+    # script will launch only after following
+    after docker
+    after network
+    after net
+}
