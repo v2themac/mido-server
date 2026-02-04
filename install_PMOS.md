@@ -1,13 +1,13 @@
 ### In order to isntall Postmarket OS we need such prerequisites:
 
-1. Mido with unlocked bootloader (guide link) - this step requires Windows computer, all other steps you can do with Linux or Mac.
-2. TWRP flashed as a Recovery partition (makes life easier)
-3. Compiled Postmarket OS image for our device (link)
-4. Flash compiled image to Mido
+1. Mido with unlocked bootloader (guide link) - this step requires Windows computer, all other steps you can do with Linux or Mac
+2. Compiled Postmarket OS image for our device (link)
+3. Micro USB cable
 
 
-### Steps 1 and 2: I used [this YT video](https://www.youtube.com/watch?v=LQFhR0d1b20) as a guide.
-### Step 3: We need to build our own system image because Mido is old and unmaintained. Proceed here [Installation/Using pmbootstrap](https://wiki.postmarketos.org/wiki/Installation/Using_pmbootstrap).
+### Steps 1: Unlock bootloader and flash 
+I used [this YT video](https://www.youtube.com/watch?v=LQFhR0d1b20) as a guide.
+### Step 2: We need to build our own system image because Mido is old and unmaintained. Proceed here [Installation/Using pmbootstrap](https://wiki.postmarketos.org/wiki/Installation/Using_pmbootstrap).
 
 After the `pmbootstrap init` command i used following prompts:
 
